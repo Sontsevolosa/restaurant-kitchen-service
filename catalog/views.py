@@ -38,7 +38,7 @@ class IndexView(TemplateView):
 # --- DishType ---
 
 
-class DishTypeListView(ListView):
+class DishTypeListView(LoginRequiredMixin, ListView):
     model = DishType
     context_object_name = "dish_type_list"
     template_name = "catalog/dish_type_list.html"
@@ -68,7 +68,7 @@ class DishTypeDeleteView(LoginRequiredMixin, DeleteView):
 # --- Dish ---
 
 
-class DishListView(ListView):
+class DishListView(LoginRequiredMixin, ListView):
     model = Dish
     context_object_name = "dish_list"
     template_name = "catalog/dish_list.html"
@@ -82,7 +82,7 @@ class DishListView(ListView):
         return queryset
 
 
-class DishDetailView(DetailView):
+class DishDetailView(LoginRequiredMixin, DetailView):
     model = Dish
     template_name = "catalog/dish_detail.html"
 
@@ -123,14 +123,14 @@ class ToggleDishCookView(LoginRequiredMixin, View):
 # --- Cook ---
 
 
-class CookListView(ListView):
+class CookListView(LoginRequiredMixin, ListView):
     model = Cook
     context_object_name = "cook_list"
     template_name = "catalog/cook_list.html"
     paginate_by = 10
 
 
-class CookDetailView(DetailView):
+class CookDetailView(LoginRequiredMixin, DetailView):
     model = Cook
     template_name = "catalog/cook_detail.html"
 

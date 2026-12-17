@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+
+{% block title %}Dish Types{% endblock %}
+
+{% block content %}
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h1>Dish Types</h1>
+    <a href="{% url 'catalog:dish-type-create' %}" class="btn btn-primary">+ Add Dish Type</a>
+  </div>
+
+  {% if dish_type_list %}
+    <div class="table-responsive bg-white shadow-sm rounded">
+      <table class="table table-hover mb-0">
+        <thead class="thead-light">
+          <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for dish_type in dish_type_list %}
+            <tr>
+              <td>{{ dish_type.id }}</td>
+              <td>{{ dish_type.name }}</td>
+              <td>
+                <a href="{% url 'catalog:dish-type-update' pk=dish_type.id %}" class="btn btn-sm btn-outline-primary">Update</a>
+                <a href="{% url 'catalog:dish-type-delete' pk=dish_type.id %}" class="btn btn-sm btn-outline-danger">Delete</a>
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% else %}
+    <div class="alert alert-info">No dish types found.</div>
+  {% endif %}
+{% endblock %}

@@ -26,6 +26,7 @@ See the draw.io ERD diagram attached to the PR / repository for the full schema.
    git clone <repository-url>
    cd restaurant_kitchen_service
 2. **Prepare venv and install necessary dependencies**
+   ```bash
    python -m venv venv
    venv\Scripts\activate (on Windows)
    source venv/bin/activate (on macOS)

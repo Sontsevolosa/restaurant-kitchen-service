@@ -33,17 +33,21 @@ urlpatterns = [
     path(
         "dish-types/<int:pk>/update/",
         DishTypeUpdateView.as_view(),
-        name="dish-type-update"
+        name="dish-type-update",
     ),
     path(
         "dish-types/<int:pk>/delete/",
         DishTypeDeleteView.as_view(),
-        name="dish-type-delete"
+        name="dish-type-delete",
     ),
     # Dishes
     path("dishes/", DishListView.as_view(), name="dish-list"),
     path("dishes/<int:pk>/", DishDetailView.as_view(), name="dish-detail"),
-    path("dishes/create/", DishCreateView.as_view(), name="dish-create"),
+    path(
+        "dishes/create/",
+        DishCreateView.as_view(),
+        name="dish-create"
+    ),
     path(
         "dishes/<int:pk>/update/",
         DishUpdateView.as_view(),
@@ -57,7 +61,7 @@ urlpatterns = [
     path(
         "dishes/<int:pk>/toggle-cook/",
         ToggleDishCookView.as_view(),
-        name="dish-toggle-cook"
+        name="dish-toggle-cook",
     ),
     # Cooks
     path("cooks/", CookListView.as_view(), name="cook-list"),
@@ -66,7 +70,7 @@ urlpatterns = [
     path(
         "cooks/<int:pk>/update-experience/",
         CookExperienceUpdateView.as_view(),
-        name="cook-update-experience"
+        name="cook-update-experience",
     ),
     path(
         "cooks/<int:pk>/delete/",

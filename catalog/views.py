@@ -14,7 +14,13 @@ from django.views.generic import (
     UpdateView,
 )
 
-from .forms import CookCreationForm, CookExperienceUpdateForm, DishForm, DishTypeForm
+from .forms import (
+    CookCreationForm,
+    CookExperienceUpdateForm,
+    DishForm,
+    DishTypeForm,
+)
+
 from .models import Dish, DishType
 
 Cook = get_user_model()
@@ -75,7 +81,10 @@ class DishListView(LoginRequiredMixin, ListView):
     paginate_by = 10
 
     def get_queryset(self):
-        queryset = Dish.objects.select_related("dish_type").prefetch_related("cooks")
+        queryset = (
+            Dish.objects.select_related("dish_type")
+            .prefetch_related("cooks")
+        )
         name = self.request.GET.get("name", "").strip()
         if name:
             queryset = queryset.filter(name__icontains=name)
@@ -87,7 +96,10 @@ class DishDetailView(LoginRequiredMixin, DetailView):
     template_name = "catalog/dish_detail.html"
 
     def get_queryset(self):
-        return Dish.objects.select_related("dish_type").prefetch_related("cooks")
+        return (
+            Dish.objects.select_related("dish_type")
+            .prefetch_related("cooks")
+        )
 
 
 class DishCreateView(LoginRequiredMixin, CreateView):
@@ -151,7 +163,10 @@ class CookExperienceUpdateView(LoginRequiredMixin, UpdateView):
     template_name = "catalog/cook_form.html"
 
     def get_success_url(self):
-        return reverse_lazy("catalog:cook-detail", kwargs={"pk": self.object.pk})
+        return reverse_lazy(
+            "catalog:cook-detail",
+            kwargs={"pk": self.object.pk},
+        )
 
 
 class CookDeleteView(LoginRequiredMixin, DeleteView):

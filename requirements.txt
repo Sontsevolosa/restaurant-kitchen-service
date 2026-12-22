@@ -7,3 +7,4 @@ mccabe==0.7.0
 pycodestyle==2.15.0
 pyflakes==4.1.0
 sqlparse==0.6.1
+python-dotenv==1.2.4

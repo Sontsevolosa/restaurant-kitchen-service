@@ -46,3 +46,12 @@ See the draw.io ERD diagram attached to the PR / repository for the full schema.
    python manage.py runserver
 
 Open http://127.0.0.1:8000/ in your browser, or http://127.0.0.1:8000/admin/ for the Django Admin panel.
+
+## Deployed application
+
+You can find the deployed application here: https://kitchen-service-q0o9.onrender.com/
+
+For getting access to the app, please use these credentials:
+```bash
+username: admin
+password: admin12345

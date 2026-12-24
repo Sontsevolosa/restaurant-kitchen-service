@@ -10,7 +10,6 @@ services:
     runtime: python
     plan: free
     buildCommand: "./build.sh"
-    preDeployCommand: "python manage.py migrate"
     startCommand: "python -m gunicorn restaurant_kitchen_service.asgi:application -k uvicorn.workers.UvicornWorker"
     envVars:
       - key: DATABASE_URL

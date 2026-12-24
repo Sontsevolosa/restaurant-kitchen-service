@@ -1,0 +1,24 @@
+databases:
+  - name: kitchen-db
+    databaseName: kitchen_service
+    user: kitchen_user
+    plan: free
+
+services:
+  - type: web
+    name: kitchen-service
+    runtime: python
+    plan: free
+    buildCommand: "./build.sh"
+    startCommand: "python -m gunicorn restaurant_kitchen_service.asgi:application -k uvicorn.workers.UvicornWorker"
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: kitchen-db
+          property: connectionString
+      - key: SECRET_KEY
+        generateValue: true
+      - key: WEB_CONCURRENCY
+        value: "4"
+      - key: DEBUG
+        value: "False"

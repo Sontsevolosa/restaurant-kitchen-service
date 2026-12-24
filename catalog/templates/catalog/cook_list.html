@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block title %}Cooks{% endblock %}
+
+{% block content %}
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h1>Cooks</h1>
+    <a href="{% url 'catalog:cook-create' %}" class="btn btn-primary">+ Add Cook</a>
+  </div>
+
+  {% if cook_list %}
+    <div class="table-responsive bg-white shadow-sm rounded">
+      <table class="table table-hover mb-0">
+        <thead class="thead-light">
+          <tr>
+            <th>ID</th>
+            <th>Username</th>
+            <th>Full Name</th>
+            <th>Email</th>
+            <th>Experience (years)</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for cook in cook_list %}
+            <tr>
+              <td>{{ cook.id }}</td>
+              <td>
+                <a href="{% url 'catalog:cook-detail' pk=cook.id %}">{{ cook.username }}</a>
+                {% if user == cook %}<span class="badge badge-primary ml-1">You</span>{% endif %}
+              </td>
+              <td>{{ cook.first_name }} {{ cook.last_name }}</td>
+              <td>{{ cook.email|default:"—" }}</td>
+              <td>{{ cook.years_of_experience }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% else %}
+    <div class="alert alert-info">No cooks found.</div>
+  {% endif %}
+{% endblock %}

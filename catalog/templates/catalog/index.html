@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard — Kitchen Service{% endblock %}
+{% block page_subtitle %}Overview &amp; Quick Stats{% endblock %}
+
+{% block content %}
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+      <h1 class="h3 mb-1">Kitchen Dashboard</h1>
+      <p class="text-muted mb-0">Live counts across dishes, cooks, and categories.</p>
+    </div>
+    {% if user.is_authenticated %}
+      <div>
+        <a href="{% url 'catalog:dish-create' %}" class="btn btn-primary mr-1">+ Add Dish</a>
+        <a href="{% url 'catalog:cook-create' %}" class="btn btn-outline-secondary">+ Add Cook</a>
+      </div>
+    {% endif %}
+  </div>
+
+  <div class="row mb-4">
+    <div class="col-md-4 mb-3">
+      <div class="card shadow-sm h-100">
+        <div class="card-body">
+          <div class="text-muted small text-uppercase font-weight-bold">Total Dishes</div>
+          <div class="display-4 text-primary my-2">{{ num_dishes }}</div>
+          <a href="{% url 'catalog:dish-list' %}" class="small">View all dishes &rarr;</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-4 mb-3">
+      <div class="card shadow-sm h-100">
+        <div class="card-body">
+          <div class="text-muted small text-uppercase font-weight-bold">Kitchen Cooks</div>
+          <div class="display-4 text-success my-2">{{ num_cooks }}</div>
+          <a href="{% url 'catalog:cook-list' %}" class="small">View all cooks &rarr;</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-4 mb-3">
+      <div class="card shadow-sm h-100">
+        <div class="card-body">
+          <div class="text-muted small text-uppercase font-weight-bold">Dish Types</div>
+          <div class="display-4 text-info my-2">{{ num_dish_types }}</div>
+          <a href="{% url 'catalog:dish-type-list' %}" class="small">View dish types &rarr;</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card shadow-sm">
+    <div class="card-body py-3 d-flex justify-content-between align-items-center">
+      <span class="text-muted small">
+        Session visits on this browser: <strong>{{ num_visits }}</strong>
+      </span>
+      <a href="{% url 'catalog:dish-list' %}" class="btn btn-sm btn-outline-primary">Browse Menu</a>
+    </div>
+  </div>
+{% endblock %}

@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+
+{% block title %}Delete Cook{% endblock %}
+
+{% block content %}
+  <div class="card border-danger shadow-sm" style="max-width: 540px;">
+    <div class="card-body">
+      <h3 class="card-title text-danger">Delete Cook</h3>
+      <p>Are you sure you want to delete cook <strong>{{ cook.username }}</strong>?</p>
+      <form method="post">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-danger">Yes, delete</button>
+        <a href="{% url 'catalog:cook-detail' pk=cook.id %}" class="btn btn-secondary">Cancel</a>
+      </form>
+    </div>
+  </div>
+{% endblock %}
